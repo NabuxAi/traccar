@@ -817,6 +817,9 @@ public class Jt808ProtocolDecoder extends BaseProtocolDecoder {
                 case 0x14:
                     position.set("videoAlarm", buf.readUnsignedInt());
                     break;
+                case 0x15:
+                    position.set("videoSignalLoss", buf.readUnsignedInt());
+                    break;
                 case 0x25:
                     position.set(Position.KEY_INPUT, buf.readUnsignedInt());
                     break;
@@ -1426,7 +1429,7 @@ public class Jt808ProtocolDecoder extends BaseProtocolDecoder {
                         position.set(Position.KEY_HUMIDITY, buf.readUnsignedShort() / 10.0);
                     } else if (length >= 9) {
                         buf.skipBytes(length); // apn information
-                    } else {
+                    } else if (length >= 4) {
                         position.set(Position.KEY_BATTERY, buf.readUnsignedInt() / 1000.0);
                         if (length >= 5) {
                             short batteryStatus = buf.readUnsignedByte();
